@@ -1,0 +1,728 @@
+:root {
+  --glass: rgba(248, 248, 248, 0.2);
+  --glass-strong: #80b9e8;
+  --glass-edge: rgba(65, 52, 52, 0.2);
+  --border: rgba(91, 143, 201, 0.25);
+
+  --ink: #1c2b3a;
+  --ink-soft: #55697c;
+  --ink-faint: #94a7b8;
+
+  --accent: #5f81a8;
+  --accent-deep: #2c5c8a;
+  --accent-mint: #6fae76;
+  --accent-mint-deep: #4c8a54;
+
+  --radius-lg: 1.25rem;
+  --radius-md: 0.85rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  color: var(--ink);
+  background-image: url(./Background_Images/LightThem.png);
+  background-size: cover;
+  background-position: bottom;
+  background-attachment: fixed;
+  padding: 1.5rem 10rem;
+}
+
+main.dashboard {
+  width: 100%;
+  height: 100%;
+  gap: 1.5rem;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr 0.75fr;
+  grid-template-rows: auto auto auto auto;
+  grid-template-areas:
+    "clock   .   planner planner"
+    "weather .     planner planner"
+    " goal goal     planner planner"
+    "motiv   motiv    planner planner"
+    "nav     nav      nav     nav";
+  position: relative;
+}
+
+.clock,
+.weather,
+.goal-card,
+.motivation,
+.planner {
+  border-radius: var(--radius-lg);
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  box-shadow: 0 8px 32px rgba(44, 92, 138, 0.12);
+}
+
+.clock {
+  grid-area: clock;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.25rem 2rem;
+}
+
+.time {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 6.5rem;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.time .meridiem {
+  font-size: 1.6rem;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  color: var(--accent-deep);
+  margin-left: 0.6rem;
+  vertical-align: 1.4rem;
+  letter-spacing: 0.05em;
+}
+
+.date {
+  margin-top: 0.4rem;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
+.weather {
+  grid-area: weather;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.weather-loc {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-deep);
+  font-weight: 700;
+}
+
+.weather-main {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 2.2rem;
+  color: var(--ink);
+}
+
+.weather-main .deg-c {
+  font-size: 1.2rem;
+  color: var(--ink-faint);
+  margin-left: 0.1rem;
+}
+
+.weather-desc {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.goal-card {
+  grid-area: goal;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1.25rem 1.5rem;
+  background: linear-gradient(
+    135deg,
+    rgba(111, 174, 118, 0.85),
+    rgba(76, 138, 84, 0.85)
+  );
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.goal-card .eyebrow {
+  font-size: 0.72rem;
+
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 700;
+}
+
+.goal-card h2 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.motivation {
+  background: radial-gradient(
+    circle at center,
+    rgba(90, 131, 218, 0.623) 0%,
+    #0462f0
+  );
+  box-shadow: 1rem 1rem 1rem #00000094;
+
+  grid-area: motiv;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem 1.75rem;
+  position: relative;
+  border: none;
+  transition: all linear 0.3s;
+}
+.motivation:hover {
+  transform: scale(1.3) translate(30%, -60%);
+  /* transform: scale(1.3); */
+}
+
+.motivation div {
+  width: 50%;
+  /* background: #000; */
+}
+.motivation .quote {
+  color: black;
+  font-weight: 900;
+}
+
+.motivation .attribution {
+  align-self: flex-end;
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.planner {
+  grid-area: planner;
+  display: flex;
+  flex-direction: column;
+
+  padding-left: 1.4rem;
+  overflow: auto;
+}
+
+.planner::-webkit-scrollbar {
+  display: none;
+}
+
+.planner h2 {
+  position: sticky;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+
+  text-align: center;
+  padding: 1.1rem 0 0.9rem;
+  color: var(--accent-deep);
+  border-bottom: 2px solid var(--border);
+}
+
+.planner-page {
+  overflow: auto;
+  height: 90%;
+}
+.planner-page::-webkit-scrollbar {
+  display: none;
+}
+
+.planner-page div {
+  display: flex;
+  align-items: baseline;
+
+  gap: 1rem;
+  height: 2.6rem;
+  border-radius: 0.35rem;
+  padding: 0 0.5rem 0 0.25rem;
+  transition: background 0.2s ease;
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+}
+
+.planner-page div .stamp {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+  width: 4.5rem;
+  flex-shrink: 0;
+}
+
+.footer-nav {
+  grid-area: nav;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.5rem;
+}
+
+.footer-nav button {
+  width: 15%;
+  padding: 1rem;
+
+  border-radius: 1.5rem;
+  font-family: "Inter", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent-deep);
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.322) 0%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.footer-nav button:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(44, 92, 138, 0.25);
+}
+
+button .comp {
+  color: var(--accent-mint);
+}
+
+/* ======================================================================================================================================== */
+main.dashboard {
+  /* display: none; */
+}
+/* ======================================================================================================================================== */
+
+.to-do-deshboard {
+  width: 100%;
+  height: 100%;
+  gap: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  backdrop-filter: blur(5px) saturate(0%);
+  border-radius: var(--radius-lg);
+  position: relative;
+}
+
+.back{
+  background: var(--accent-mint);
+  padding: 0.5rem;
+  border-radius: var(--radius-lg);
+  font-family:cursive;
+  color: white;
+  font-weight:100;
+  width: 5rem;
+  cursor: pointer;
+
+  
+
+}
+
+.to-do-box {
+  width: 50%;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  border: 5px solid var(--border);
+  backdrop-filter: blur(20px) saturate(100%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+ .box-heading {
+  font-family: "Inter", sans-serif;
+  font-weight: 900;
+
+  width: 100%;
+  padding: 2rem;
+  color: var(--accent);
+  border-bottom: 5px solid var(--border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+.task-btn-div {
+  width: 100%;
+  position: absolute;
+
+  border-top: 5px solid var(--border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  bottom: 0;
+  padding: 1rem;
+  backdrop-filter: blur(20px) saturate(0%);
+}
+
+.add-task-btn {
+  width: 50%;
+  padding: 1rem;
+
+  border-radius: 1.5rem;
+  font-family: "Inter", sans-serif;
+  font-size: 0.98rem;
+  font-weight: 900;
+  color: var(--accent-deep);
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.322) 0%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.add-task-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(44, 92, 138, 0.25);
+}
+
+.todo-container{
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  overflow: auto;
+}
+.todo-container::-webkit-scrollbar{
+  display: none;
+}
+
+.task-bar{
+  
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+  border-bottom: 2px solid var(--border);
+
+  
+
+  
+}
+.task-bar h1{
+
+padding: 0;
+  background: white;
+  font-size: 1rem;
+  font-family: "Poppins", sans-serif;
+  font-weight: 100;
+  background: none;
+
+   
+
+
+}
+.checkbox{
+  margin-right: 1rem;
+ 
+}
+
+.task-button{
+  display: flex;
+  gap: 1rem;
+ 
+}
+.task-edit-btn,.task-del-btn{
+ 
+  border: none;
+  cursor: pointer;
+  background: none;
+  
+}
+
+ .task-edit-btn:hover{
+  padding: 0.2rem;
+  color: white;
+   background: var(--accent-mint-deep);
+   transform: scale(1.2);
+  border-radius:0.2rem;
+ }
+ .task-del-btn:hover{
+  padding: 0.2rem;
+  color: white;
+   background: rgb(180, 16, 16);
+   transform: scale(1.2);
+  border-radius:0.2rem;
+ }
+
+.dis-task{
+  display: none;
+width: 100%;
+height:100%;
+background:white;
+opacity: 1;
+position: absolute;
+z-index: 1000;
+/* display: flex; */
+flex-direction: column;
+justify-content: center;
+align-items: center;
+backdrop-filter: blur(20px) saturate(0%);
+
+
+}
+.done{
+  background: var(--accent-mint);
+}
+.dis-task .x{
+  width: 50%;
+  height: 10%;
+  /* background: #000; */
+  color:black;
+  text-align: end;
+  cursor: pointer;
+}
+.task-in-heading{
+  color: var(--accent);
+  font-family:cursive;
+  font-size: 3rem;
+  padding-bottom: 5rem;
+  
+
+}
+
+.task-input{
+  color: black;
+  border: none;
+  padding: 1rem;
+  width: 40%;
+  border-radius:var(--radius-md);
+  background: var(--accent-mint-deep);
+}
+
+.task-btn-to-add{
+  padding: 1rem;
+  margin: 1rem;
+
+  width: 20%;
+  border-radius: 1.5rem;
+  font-family: "Inter", sans-serif;
+  font-size: 0.98rem;
+  font-weight: 900;
+  color:white;
+  background: radial-gradient(
+    circle at center,
+    rgba(12, 12, 12, 0.322) 20%,
+    var(--accent-deep) 100%
+  );
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+
+
+ .to-do-deshboard{
+  display: none;
+ }
+ /* ======================================================== */
+
+.daily-planner-deshboard {
+  width: 100%;
+  height: 100%;
+  gap: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  backdrop-filter: blur(5px) saturate(0%);
+  border-radius: var(--radius-lg);
+}
+
+ .daily-planner-box {
+  width: 50%;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  border: 5px solid var(--border);
+  backdrop-filter: blur(20px) saturate(100%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+
+.daily-container{
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  overflow: auto;
+}
+.daily-container::-webkit-scrollbar{
+  display: none;
+}
+
+ 
+ 
+.daily-container div{
+  display: flex;
+  align-items: baseline;
+
+  gap: 1rem;
+  height: 2.6rem;
+  border-radius: 0.35rem;
+  padding: 0 0.5rem 0 0.25rem;
+  transition: background 0.2s ease;
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+ 
+}
+
+.daily-container div .stamp {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+  width: 4.5rem;
+  flex-shrink: 0;
+}
+
+
+.daily-container input{
+
+  border: none;
+  width: 100%;
+  padding:0.5rem;
+  background: none;
+  color: #55697c;
+}
+
+
+.daily-planner-deshboard{
+  display: none;
+}
+
+.daily-goal-deshbaord{
+  width: 100%;
+  height: 100%;
+  gap: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  backdrop-filter: blur(5px) saturate(0%);
+  border-radius: var(--radius-lg);
+}
+
+.daily-goal-input{
+   font-family: "Inter", sans-serif;
+  font-weight: 900;
+  font-size: 1.5rem;
+
+  width: 50%;
+  padding: 1rem;
+  color: var(--accent-mint-deep);
+  border: none;
+  border-top: 2px solid var(--ink);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.set-goal-btn{
+     font-family:cursive;
+  font-weight: 100;
+  font-size: 1.5rem;
+
+   
+  padding:0.5rem 1rem;
+  background: var(--accent-mint-deep);
+  color: rgb(255, 255, 255);
+  border: none;
+  /* border-top: 2px solid var(--ink); */
+  border-radius: var(--radius-lg);
+  text-align: center;
+  transition:all 0.5s linear;
+  cursor: pointer;
+}
+
+.set-goal-btn:hover{
+    color: var(--accent-mint-deep);
+  background: rgb(245, 245, 243);
+  border: 2px solid var(--ink);
+
+  transform: scale(1.3);
+}
+
+
+
+.daily-goal-deshbaord{
+  display: none;
+}
+
+
+.pomodoro-deshboard{
+      width: 100%;
+  height: 100%;
+  gap: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  backdrop-filter: blur(5px) saturate(0%);
+  border-radius: var(--radius-lg);
+}
+ 
+.pomodoro-time-box{
+  backdrop-filter: blur(20px) saturate(0%);
+  background: radial-gradient( white, green);
+  /* background: radial-gradient( var(--accent),white); */
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  border-radius: 20rem;
+
+
+}
+
+.timmer{
+  font-size: 6rem;
+}
+
+.pause,.start,.reset{
+  font-size:3rem ;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.pause{
+  color: rgb(193, 7, 7);
+}
+
+.start{
+  color: green;
+}
+
+ .pause:hover,.start:hover,.reset:hover{
+  box-shadow: 0 0 3rem black;
+  border-radius: 0.5rem;
+ }
+
+
+
+ .pomodoro-deshboard{
+  display: none;
+  
+ }
+ 

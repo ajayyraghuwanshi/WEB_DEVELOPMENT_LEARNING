@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Productivity Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="Style.css" />
+</head>
+
+<body>
+  <main class="dashboard">
+    <section class="clock">
+      <h1 class="time">
+        <span id="hours">11</span><span class="colon">:</span><span id="minutes">00</span><span class="meridiem"
+          id="meridiem">AM</span>
+      </h1>
+      <p class="date" id="dateStr">Tuesday, July 7</p>
+    </section>
+
+    <section class="weather">
+      <div>
+        <p class="weather-loc">New Delhi</p>
+        <p class="weather-main">31°<span class="deg-c">C</span></p>
+        <p class="weather-desc">Clear sky</p>
+      </div>
+      <img src="" alt="" />
+    </section>
+
+    <section class="goal-card">
+      <span class="eyebrow"> TODAY'S FOCUS</span>
+      <h2 class="goal-diaplay">Java Playlist</h2>
+    </section>
+
+    <section class="planner">
+      <h2>Planner</h2>
+
+      <div class="planner-page" id="plannerList">
+  <div>
+    <span class="stamp">12:00 AM</span>
+    <p class="task"></p>
+  </div>
+  <div>
+    <span class="stamp">1:00 AM</span>
+    <p class="task"></p>
+  </div>
+  <div>
+    <span class="stamp">2:00 AM</span>
+    <p class="task"></p>
+  </div>
+  <div>
+    <span class="stamp">3:00 AM</span>
+    <p class="task"></p>
+  </div>
+  <div>
+    <span class="stamp">4:00 AM</span>
+    <p class="task"></p>
+  </div>
+  <div>
+    <span class="stamp">5:00 AM</span>
+    <p class="task"></p>
+  </div>
+  <div>
+    <span class="stamp">6:00 AM</span>
+    <p class="task"></p>
+  </div>
+  <div>
+    <span class="stamp">7:00 AM</span>
+    <p class="task"></p>
+  </div>
+  <div>
+    <span class="stamp">8:00 AM</span>
+    <p class="task"></p>
+  </div>
+  <div>
+    <span class="stamp">9:00 AM</span>
+    <p class="task"></p>
+  </div>
+  <div>
+    <span class="stamp">10:00 AM</span>
+    <p class="task"></p>
+  </div>
+  <div>
+    <span class="stamp">11:00 AM</span>
+    <p class="task"></p>
+  </div>
+  <div>
+    <span class="stamp">12:00 PM</span>
+    <p class="task"></p>
+  </div>
+  <div>
+    <span class="stamp">1:00 PM</span>
+    <p class="task"></p>
+  </div>
+  <div>
+    <span class="stamp">2:00 PM</span>
+    <p class="task"></p>
+  </div>
+  <div>
+    <span class="stamp">3:00 PM</span>
+    <p class="task"></p>
+  </div>
+  <div>
+    <span class="stamp">4:00 PM</span>
+    <p class="task"></p>
+  </div>
+  <div>
+    <span class="stamp">5:00 PM</span>
+    <p class="task"></p>
+  </div>
+  <div>
+    <span class="stamp">6:00 PM</span>
+    <p class="task"></p>
+  </div>
+  <div>
+    <span class="stamp">7:00 PM</span>
+    <p class="task"></p>
+  </div>
+  <div>
+    <span class="stamp">8:00 PM</span>
+    <p class="task"></p>
+  </div>
+  <div>
+    <span class="stamp">9:00 PM</span>
+    <p class="task"></p>
+  </div>
+  <div>
+    <span class="stamp">10:00 PM</span>
+    <p class="task"></p>
+  </div>
+  <div>
+    <span class="stamp">11:00 PM</span>
+    <p class="task"></p>
+  </div>
+</div>
+      
+    </section>
+
+    <section class="motivation">
+      <p></p>
+      <div>
+        <p class="quote">
+          ❝ Do what you can, with what you have, where you are.
+        </p>
+      </div>
+      <p class="attribution">— Theodore Roosevelt</p>
+    </section>
+
+    <nav class="footer-nav">
+      <button class="to-do-btn">
+        <p class=" comp comp-todo">3/10</p>
+        To-do List
+      </button>
+      <button class="daily-planner-btn">
+        
+        Daily Planner
+      </button>
+      <button class="daily-goal-btn">
+        
+        Daily Goals
+      </button>
+      <button class="pomodoro-timmer-btn">
+       
+        Pomodoro Timer
+      </button>
+    </nav>
+  </main>
+
+  <div class="to-do-deshboard">
+
+    <div class="dis-task"><p class="x">X</p>
+    <p class="task-in-heading">ADD TASK</p>
+  <input class="task-input" type="text" placeholder="enter task">
+  <button class="task-btn-to-add">+ Add Task </button>
+  </div>
+    <p class="back todo-back"><- back</p>
+        <div class="to-do-box">
+          <h1 class="box-heading">To-Do List</h1>
+
+          <div class="todo-container">
+            
+          </div>
+
+          <div class="task-btn-div">
+            <button class="add-task-btn">+ Add Task</button>
+          </div>
+        </div>
+  </div>
+  
+
+
+  <div class="daily-planner-deshboard ">
+    <p class="back planner-back"><- back</p>
+        <div class="daily-planner-box">
+          <h1 class="box-heading">Daily Planner</h1>
+
+
+
+          <div class=" daily-container">
+
+
+<div>
+  <span class="stamp">12:00 AM</span>
+  <input type="text" placeholder="schedule" class="task">
+</div>
+<div>
+  <span class="stamp">1:00 AM</span>
+  <input type="text" placeholder="schedule" class="task">
+</div>
+<div>
+  <span class="stamp">2:00 AM</span>
+  <input type="text" placeholder="schedule" class="task">
+</div>
+<div>
+  <span class="stamp">3:00 AM</span>
+  <input type="text" placeholder="schedule" class="task">
+</div>
+<div>
+  <span class="stamp">4:00 AM</span>
+  <input type="text" placeholder="schedule" class="task">
+</div>
+<div>
+  <span class="stamp">5:00 AM</span>
+  <input type="text" placeholder="schedule" class="task">
+</div>
+<div>
+  <span class="stamp">6:00 AM</span>
+  <input type="text" placeholder="schedule" class="task">
+</div>
+<div>
+  <span class="stamp">7:00 AM</span>
+  <input type="text" placeholder="schedule" class="task">
+</div>
+<div>
+  <span class="stamp">8:00 AM</span>
+  <input type="text" placeholder="schedule" class="task">
+</div>
+<div>
+  <span class="stamp">9:00 AM</span>
+  <input type="text" placeholder="schedule" class="task">
+</div>
+<div>
+  <span class="stamp">10:00 AM</span>
+  <input type="text" placeholder="schedule" class="task">
+</div>
+<div>
+  <span class="stamp">11:00 AM</span>
+  <input type="text" placeholder="schedule" class="task">
+</div>
+<div>
+  <span class="stamp">12:00 PM</span>
+  <input type="text" placeholder="schedule" class="task">
+</div>
+<div>
+  <span class="stamp">1:00 PM</span>
+  <input type="text" placeholder="schedule" class="task">
+</div>
+<div>
+  <span class="stamp">2:00 PM</span>
+  <input type="text" placeholder="schedule" class="task">
+</div>
+<div>
+  <span class="stamp">3:00 PM</span>
+  <input type="text" placeholder="schedule" class="task">
+</div>
+<div>
+  <span class="stamp">4:00 PM</span>
+  <input type="text" placeholder="schedule" class="task">
+</div>
+<div>
+  <span class="stamp">5:00 PM</span>
+  <input type="text" placeholder="schedule" class="task">
+</div>
+<div>
+  <span class="stamp">6:00 PM</span>
+  <input type="text" placeholder="schedule" class="task">
+</div>
+<div>
+  <span class="stamp">7:00 PM</span>
+  <input type="text" placeholder="schedule" class="task">
+</div>
+<div>
+  <span class="stamp">8:00 PM</span>
+  <input type="text" placeholder="schedule" class="task">
+</div>
+<div>
+  <span class="stamp">9:00 PM</span>
+  <input type="text" placeholder="schedule" class="task">
+</div>
+<div>
+  <span class="stamp">10:00 PM</span>
+  <input type="text" placeholder="schedule" class="task">
+</div>
+<div>
+  <span class="stamp">11:00 PM</span>
+  <input type="text" placeholder="schedule" class="task">
+</div>
+
+          </div>
+
+        </div>
+  </div>
+
+
+  <div class="daily-goal-deshbaord">
+    <p class="back goal-back"><- back</p>
+        <h1 class="box-heading">DAILY GOAL</h1>
+        <input type="text" class="daily-goal-input" placeholder="set your today's goal">
+        <button class="set-goal-btn">set goal</button>
+
+
+  </div>
+
+
+  <div class="pomodoro-deshboard">
+    <p class="back pomo-back"><- back</p>
+        <h1 class="box-heading">Pomodoro Timer</h1>
+        <div class="pomodoro-time-box">
+          <h1 class="timmer"><span class="pomo-hours">00</span>:<span class="pomo-min">00</span>:<span class="pomo-sec">00</span></h1>
+          <p>total - focus - time</p>
+        </div>
+
+        <div class="pomodoro-btns">
+          <button class="pause"><i class="ri-pause-circle-fill"></i></button>
+          <button class="start"><i class="ri-play-circle-fill"></i></button>
+          <button class="reset"><i class="ri-restart-fill"></i></button>
+        </div>
+
+
+  </div>
+  </div>
+
+
+  <script src="script.js"></script>
+</body>
+
+</html>
