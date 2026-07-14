@@ -437,3 +437,87 @@ plannerInputs.forEach((input, index) => {
     });
 
 });
+
+
+
+const quote=document.querySelector(".quote")
+const attribut=document.querySelector(".attribution")
+
+
+ 
+
+async function   generating(){
+    let response=await fetch("https://dummyjson.com/quotes")
+   
+    let data=await response.json();
+
+   
+
+    var i=0;
+    setInterval(()=>{
+       if (i!=data.quotes.length) {
+        quote.textContent= `"${data.quotes[i].quote}"`;
+        attribut.textContent=`--${data.quotes[i].author}`;
+        i++;
+       }else{
+        i=0;
+       }
+
+     
+
+    },10000)
+   
+    
+}
+
+generating()
+
+
+function weatherCondition(code) {
+    const weatherCodes = {
+        0: "Clear sky ☀️",
+        1: "Mainly clear 🌤️",
+        2: "Partly cloudy ⛅",
+        3: "Overcast ☁️",
+        45: "Fog 🌫️",
+        48: "Depositing rime fog 🌫️",
+        51: "Light drizzle 🌦️",
+        53: "Moderate drizzle 🌦️",
+        55: "Dense drizzle 🌧️",
+        61: "Slight rain 🌧️",
+        63: "Moderate rain 🌧️",
+        65: "Heavy rain ⛈️",
+        71: "Light snow ❄️",
+        73: "Moderate snow ❄️",
+        75: "Heavy snow 🌨️",
+        80: "Rain showers 🌦️",
+        81: "Moderate showers 🌧️",
+        82: "Violent showers ⛈️",
+        95: "Thunderstorm ⚡"
+    };
+
+    return weatherCodes[code] || "Unknown";
+}
+
+
+
+ 
+   
+    
+
+
+
+
+
+
+
+
+
+ 
+ 
+
+ 
+
+ 
+
+ 
